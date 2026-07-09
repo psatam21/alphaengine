@@ -1,0 +1,43 @@
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python dependencies & cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.env
+
+# Node dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Private / not for public repo
+/*.pdf
+/*.txt
+/extract_pdfs.py
+/PLAN.md
+/.agents/
+/.codex/
+backend/calibration/
+backend/source_capture/
+backend/backtest_*.csv
+backend/import_parity_metadata.py
+backend/run_test.py
+backend/validate_4factors.py
+backend/backtest_quality_momentum_alpha.py
+
+# Editor configs & system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
