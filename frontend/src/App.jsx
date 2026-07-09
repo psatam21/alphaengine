@@ -299,37 +299,37 @@ function newParam() { return { id: Date.now() + Math.random(), parameter_name: '
 // ─── Global CSS injected once ─────────────────────────────────────────────────
 const GLOBAL_CSS = `
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #333; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
   .nb-item { display:flex; align-items:center; gap:5px; padding:0 14px; height:50px; cursor:pointer; font-size:14px; font-weight:500; white-space:nowrap; border:none; background:none; color:#fff; transition: background 0.15s; }
   .nb-item:hover, .nb-item.dd-open { background: rgba(255,255,255,0.18); }
   .dd-menu { position:absolute; top:50px; left:0; background:#fff; border:1px solid #ccc; box-shadow:0 4px 16px rgba(0,0,0,0.18); border-radius:3px; min-width:210px; z-index:500; padding:4px 0; }
-  .dd-item { display:block; padding:9px 18px; font-size:13px; color:#333; cursor:pointer; white-space:nowrap; border:none; background:none; width:100%; text-align:left; }
-  .dd-item:hover { background:#eff6ff; color:#1d4ed8; }
-  .sb-tab { border:none; padding:10px 20px; border-radius:4px; font-size:14px; font-weight:600; cursor:pointer; color:#fff; background:#2563eb; transition: background 0.15s; }
-  .sb-tab-active { background:#28a745 !important; }
+  .dd-item { display:block; padding:9px 18px; font-size:13px; color:#1e293b; cursor:pointer; white-space:nowrap; border:none; background:none; width:100%; text-align:left; }
+  .dd-item:hover { background:#eef2ff; color:#4338ca; }
+  .sb-tab { border:none; padding:10px 20px; border-radius:4px; font-size:14px; font-weight:600; cursor:pointer; color:#fff; background:#4f46e5; transition: background 0.15s; }
+  .sb-tab-active { background:#0d9488 !important; }
   .sb-tab:hover:not(.sb-tab-active) { filter: brightness(1.12); }
   .perf-tab { padding:12px 22px; border:none; border-bottom:3px solid transparent; background:transparent; font-size:14px; cursor:pointer; color:#555; font-weight:500; transition: all 0.15s; }
-  .perf-tab-active { border-bottom-color:#28a745; color:#28a745; font-weight:700; background:#f8f9fa; }
+  .perf-tab-active { border-bottom-color:#0d9488; color:#0d9488; font-weight:700; background:#f1f5f9; }
   .perf-tab:hover:not(.perf-tab-active) { background:#f0f0f0; }
   table.dt { width:100%; border-collapse:collapse; }
-  table.dt th { padding:10px 12px; font-size:13px; font-weight:600; text-align:left; background:#f8f9fa; border:1px solid #dee2e6; }
-  table.dt td { padding:9px 12px; font-size:13px; border:1px solid #dee2e6; }
-  table.dt tr:nth-child(even) td { background:#f6f6f6; }
-  table.dt tr:hover td { background:#e8f0fe; }
-  .form-row { display:flex; align-items:center; border-bottom:1px solid #dee2e6; padding:11px 20px; }
-  .form-label { width:270px; font-size:13px; font-weight:600; color:#333; flex-shrink:0; }
-  .form-control { padding:6px 10px; border:1px solid #ced4da; border-radius:3px; font-size:13px; background:#fff; outline:none; }
-  .form-control:focus { border-color:#86b7fe; box-shadow:0 0 0 2px rgba(37,99,235,0.15); }
-  .btn-green { background:#28a745; color:#fff; border:none; border-radius:3px; padding:8px 24px; font-size:14px; font-weight:600; cursor:pointer; }
-  .btn-green:hover { background:#218838; }
-  .btn-green:disabled { background:#94d3a2; cursor:not-allowed; }
-  .btn-grey { background:#6c757d; color:#fff; border:none; border-radius:3px; padding:7px 18px; font-size:13px; font-weight:600; cursor:pointer; }
-  .btn-grey:hover { background:#5a6268; }
-  .btn-blue { background:#2563eb; color:#fff; border:none; border-radius:3px; padding:7px 18px; font-size:13px; font-weight:600; cursor:pointer; }
-  .section-hdr { background:#2563eb; color:#fff; padding:10px 16px; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
-  .info-bar { background:#d1ecf1; border:1px solid #bee5eb; color:#0c5460; padding:10px 16px; font-size:13px; border-radius:3px; margin:12px 0; }
-  .tb-btn { padding:4px 12px; border:1px solid #ccc; background:#f3f4f6; border-radius:3px; font-size:13px; cursor:pointer; font-weight:500; }
-  .tb-btn:hover { background:#e5e7eb; }
+  table.dt th { padding:10px 12px; font-size:13px; font-weight:600; text-align:left; background:#f1f5f9; border:1px solid #e2e8f0; }
+  table.dt td { padding:9px 12px; font-size:13px; border:1px solid #e2e8f0; }
+  table.dt tr:nth-child(even) td { background:#f1f5f9; }
+  table.dt tr:hover td { background:#eef2ff; }
+  .form-row { display:flex; align-items:center; border-bottom:1px solid #e2e8f0; padding:11px 20px; }
+  .form-label { width:270px; font-size:13px; font-weight:600; color:#1e293b; flex-shrink:0; }
+  .form-control { padding:6px 10px; border:1px solid #cbd5e1; border-radius:3px; font-size:13px; background:#fff; outline:none; }
+  .form-control:focus { border-color:#a5b4fc; box-shadow:0 0 0 2px rgba(37,99,235,0.15); }
+  .btn-green { background:#0d9488; color:#fff; border:none; border-radius:3px; padding:8px 24px; font-size:14px; font-weight:600; cursor:pointer; }
+  .btn-green:hover { background:#0f766e; }
+  .btn-green:disabled { background:#99d8d1; cursor:not-allowed; }
+  .btn-grey { background:#64748b; color:#fff; border:none; border-radius:3px; padding:7px 18px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-grey:hover { background:#475569; }
+  .btn-blue { background:#4f46e5; color:#fff; border:none; border-radius:3px; padding:7px 18px; font-size:13px; font-weight:600; cursor:pointer; }
+  .section-hdr { background:#4f46e5; color:#fff; padding:10px 16px; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
+  .info-bar { background:#e0f2f1; border:1px solid #b2dfdb; color:#00695c; padding:10px 16px; font-size:13px; border-radius:3px; margin:12px 0; }
+  .tb-btn { padding:4px 12px; border:1px solid #ccc; background:#eef2f7; border-radius:3px; font-size:13px; cursor:pointer; font-weight:500; }
+  .tb-btn:hover { background:#e2e8f0; }
 `;
 
 // ─── TableToolbar ─────────────────────────────────────────────────────────────
@@ -356,13 +356,13 @@ function TableToolbar({ search, onSearch }) {
 // ─── Breadcrumb ───────────────────────────────────────────────────────────────
 function Breadcrumb({ items }) {
   return (
-    <div style={{ background: '#e9ecef', borderBottom: '1px solid #dee2e6', padding: '8px 24px', fontSize: 13 }}>
+    <div style={{ background: '#e9ecef', borderBottom: '1px solid #e2e8f0', padding: '8px 24px', fontSize: 13 }}>
       {items.map((item, i) => (
         <span key={i}>
-          {i > 0 && <span style={{ margin: '0 6px', color: '#6c757d' }}>/</span>}
+          {i > 0 && <span style={{ margin: '0 6px', color: '#64748b' }}>/</span>}
           {i < items.length - 1
-            ? <span style={{ color: '#1d4ed8', cursor: 'pointer' }}>{item}</span>
-            : <span style={{ color: '#495057' }}>{item}</span>}
+            ? <span style={{ color: '#4338ca', cursor: 'pointer' }}>{item}</span>
+            : <span style={{ color: '#334155' }}>{item}</span>}
         </span>
       ))}
     </div>
@@ -383,7 +383,7 @@ function MainNavBar({ onNavigate, onLogout, isGuest }) {
   ];
 
   return (
-    <nav style={{ background: '#2563eb', color: '#fff', display: 'flex', alignItems: 'center', height: 50, position: 'sticky', top: 0, zIndex: 300, boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
+    <nav style={{ background: '#4f46e5', color: '#fff', display: 'flex', alignItems: 'center', height: 50, position: 'sticky', top: 0, zIndex: 300, boxShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
       <button className="nb-item" onClick={() => nav('home')} style={{ paddingLeft: 18 }}>🏠 Home</button>
       {menus.map(m => (
         <div key={m.id} style={{ position: 'relative' }}>
@@ -398,7 +398,7 @@ function MainNavBar({ onNavigate, onLogout, isGuest }) {
         </div>
       ))}
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, paddingRight: 18 }}>
-        <span style={{ fontSize: 13, color: '#bfdbfe' }}>{isGuest ? 'Guest mode' : 'Welcome'} ▾</span>
+        <span style={{ fontSize: 13, color: '#c7d2fe' }}>{isGuest ? 'Guest mode' : 'Welcome'} ▾</span>
         <button onClick={onLogout} className="tb-btn" style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', border: '1px solid rgba(255,255,255,0.25)', padding: '3px 9px', borderRadius: 3, cursor: 'pointer', fontSize: 12 }}>{isGuest ? 'Log in' : 'Logout'}</button>
       </div>
       {openDD && <div onClick={() => setOpenDD(null)} style={{ position: 'fixed', inset: 0, zIndex: 299 }} />}
@@ -429,7 +429,7 @@ function HomePage({ backtests }) {
         ))}
       </div>
 
-      <div style={{ background: '#fff', borderRadius: 8, padding: 28, border: '2px solid #dee2e6', marginBottom: 24 }}>
+      <div style={{ background: '#fff', borderRadius: 8, padding: 28, border: '2px solid #e2e8f0', marginBottom: 24 }}>
         <div style={{ fontSize: 22, fontWeight: 800, marginBottom: 4 }}>💡 Total Opportunity</div>
         <div style={{ fontSize: 11, color: '#888', textTransform: 'uppercase', fontWeight: 700, marginBottom: 20 }}>TOTAL ALLOCATED PORTFOLIOS</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap' }}>
@@ -446,15 +446,15 @@ function HomePage({ backtests }) {
             </div>
             <div style={{ fontSize: 12, color: '#666' }}>{total} of 280 Portfolios</div>
           </div>
-          <div style={{ background: '#f8f9fa', border: '2px solid #dee2e6', borderRadius: 8, padding: '16px 28px', textAlign: 'center', minWidth: 140 }}>
+          <div style={{ background: '#f1f5f9', border: '2px solid #e2e8f0', borderRadius: 8, padding: '16px 28px', textAlign: 'center', minWidth: 140 }}>
             <div style={{ fontSize: 32, fontWeight: 800, color: '#6f42c1' }}>{280 - total}</div>
             <div style={{ fontSize: 11, color: '#888', textTransform: 'uppercase', fontWeight: 700 }}>TICKETS LEFT</div>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 48, marginTop: 24, borderTop: '1px solid #dee2e6', paddingTop: 20 }}>
+        <div style={{ display: 'flex', gap: 48, marginTop: 24, borderTop: '1px solid #e2e8f0', paddingTop: 20 }}>
           {[['⚡ 10', 'MAX PER DAY'], ['⏰ 20', 'DAYS LEFT'], ['🎯 200', 'YOUR MAX REMAINING']].map(([v, l]) => (
             <div key={l}>
-              <div style={{ fontSize: 26, fontWeight: 800, color: '#2563eb' }}>{v}</div>
+              <div style={{ fontSize: 26, fontWeight: 800, color: '#4f46e5' }}>{v}</div>
               <div style={{ fontSize: 11, color: '#888', textTransform: 'uppercase', fontWeight: 600 }}>{l}</div>
             </div>
           ))}
@@ -476,19 +476,19 @@ function FactorPanel({ icon, title, enabled, onToggle, params, setParams, paramO
     return paramOptions.nonfin;
   };
   return (
-    <div style={{ border: '1px solid #dee2e6', borderRadius: 4, marginBottom: 20, overflow: 'hidden' }}>
-      <div style={{ background: '#3b82f6', color: '#fff', padding: '10px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <div style={{ border: '1px solid #e2e8f0', borderRadius: 4, marginBottom: 20, overflow: 'hidden' }}>
+      <div style={{ background: '#6366f1', color: '#fff', padding: '10px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(255,255,255,0.25)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13 }}>{icon}</span>
           <span style={{ fontWeight: 700, fontSize: 16 }}>{title}</span>
         </div>
-        <input type="checkbox" checked={enabled} onChange={e => onToggle(e.target.checked)} style={{ width: 20, height: 20, cursor: 'pointer', accentColor: '#28a745' }} />
+        <input type="checkbox" checked={enabled} onChange={e => onToggle(e.target.checked)} style={{ width: 20, height: 20, cursor: 'pointer', accentColor: '#0d9488' }} />
       </div>
       <div style={{ padding: '16px 20px', background: '#fff' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginBottom: 16, paddingBottom: 14, borderBottom: '1px solid #dee2e6', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginBottom: 16, paddingBottom: 14, borderBottom: '1px solid #e2e8f0', flexWrap: 'wrap' }}>
           <span style={{ fontSize: 13, fontWeight: 600 }}>Ranking Method <span style={{ color: 'red' }}>*</span></span>
           <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
-            <input type="radio" defaultChecked style={{ accentColor: '#2563eb' }} /> ZScore
+            <input type="radio" defaultChecked style={{ accentColor: '#4f46e5' }} /> ZScore
           </label>
           <span style={{ fontSize: 13, color: '#555' }}>Higher Is Better - Yes</span>
           <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
@@ -513,7 +513,7 @@ function FactorPanel({ icon, title, enabled, onToggle, params, setParams, paramO
             <input className="form-control" style={{ width: 120 }} placeholder="Enter Weight" value={row.weight} onChange={e => updateRow(row.id, 'weight', e.target.value)} type="number" />
             {hasLookback && <input className="form-control" style={{ width: 130 }} placeholder="Lookback(Years)" value={row.lookback_years} onChange={e => updateRow(row.id, 'lookback_years', e.target.value)} type="number" />}
             <div style={{ display: 'flex', gap: 4 }}>
-              <button onClick={addRow} style={{ width: 28, height: 28, borderRadius: 3, border: '1px solid #aaa', background: '#fff', cursor: 'pointer', fontSize: 18, color: '#2563eb', fontWeight: 700, lineHeight: 1 }}>+</button>
+              <button onClick={addRow} style={{ width: 28, height: 28, borderRadius: 3, border: '1px solid #aaa', background: '#fff', cursor: 'pointer', fontSize: 18, color: '#4f46e5', fontWeight: 700, lineHeight: 1 }}>+</button>
               <button onClick={() => params.length > 1 && removeRow(row.id)} style={{ width: 28, height: 28, borderRadius: 3, border: '1px solid #aaa', background: '#fff', cursor: 'pointer', fontSize: 18, color: '#dc2626', fontWeight: 700, lineHeight: 1, opacity: params.length <= 1 ? 0.4 : 1 }}>−</button>
             </div>
           </div>
@@ -542,9 +542,9 @@ function StrategyBuilderTab({ state, backtests, onSubmit, loading, onView, onDel
     <div>
       <Breadcrumb items={['Master Module', 'BackTest Portfolio']} />
       <div style={{ padding: '20px 24px' }}>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden' }}>
-          <div style={{ background: '#2563eb', color: '#fff', padding: '12px 18px', fontSize: 16, fontWeight: 700 }}>BackTest Portfolio</div>
-          <div style={{ display: 'flex', padding: '12px 16px', background: '#f8f9fa', gap: 8, borderBottom: '1px solid #dee2e6', flexWrap: 'wrap' }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden' }}>
+          <div style={{ background: '#4f46e5', color: '#fff', padding: '12px 18px', fontSize: 16, fontWeight: 700 }}>BackTest Portfolio</div>
+          <div style={{ display: 'flex', padding: '12px 16px', background: '#f1f5f9', gap: 8, borderBottom: '1px solid #e2e8f0', flexWrap: 'wrap' }}>
             {tabs.map(t => (
               <button key={t.id} className={`sb-tab${activeTab === t.id ? ' sb-tab-active' : ''}`} onClick={() => setActiveTab(t.id)}>{t.label}</button>
             ))}
@@ -592,7 +592,7 @@ function StrategyBuilderTab({ state, backtests, onSubmit, loading, onView, onDel
                   <span className="form-label">Sector / Industry Filter</span>
                   {[['Remove Non-Fin Companies', state.rmNonFin, state.setRmNonFin], ['Remove Fin-Lending Companies', state.rmFinLend, state.setRmFinLend], ['Remove Fin-NonLending Companies', state.rmFinNonLend, state.setRmFinNonLend]].map(([lbl, val, setter]) => (
                     <label key={lbl} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, marginLeft: 270 }}>
-                      <input type="checkbox" checked={val} onChange={e => setter(e.target.checked)} style={{ accentColor: '#2563eb', width: 15, height: 15 }} /> {lbl}
+                      <input type="checkbox" checked={val} onChange={e => setter(e.target.checked)} style={{ accentColor: '#4f46e5', width: 15, height: 15 }} /> {lbl}
                     </label>
                   ))}
                 </div>
@@ -644,7 +644,7 @@ function StrategyBuilderTab({ state, backtests, onSubmit, loading, onView, onDel
                   ['Max Stock Weight', (
                     <div key="msw" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <input className="form-control" style={{ width: 160 }} placeholder="Max Stock Weight" value={state.maxStockWeight} onChange={e => state.setMaxStockWeight(e.target.value)} type="number" />
-                      <span style={{ fontSize: 17, color: '#6c757d', cursor: 'help' }} title="Maximum weight per stock">❓</span>
+                      <span style={{ fontSize: 17, color: '#64748b', cursor: 'help' }} title="Maximum weight per stock">❓</span>
                     </div>
                   ), false],
                   ['Final No. Of Top Stocks', (
@@ -665,7 +665,7 @@ function StrategyBuilderTab({ state, backtests, onSubmit, loading, onView, onDel
                     {ctrl}
                   </div>
                 ))}
-                {loading && <div style={{ textAlign: 'center', color: '#2563eb', margin: '14px 0', fontWeight: 600 }}>⟳ Submitting backtest...</div>}
+                {loading && <div style={{ textAlign: 'center', color: '#4f46e5', margin: '14px 0', fontWeight: 600 }}>⟳ Submitting backtest...</div>}
                 <div style={{ textAlign: 'center', marginTop: 24 }}>
                   <button className="btn-green" onClick={onSubmit} disabled={loading}>Submit</button>
                 </div>
@@ -695,7 +695,7 @@ function StrategyBuilderTab({ state, backtests, onSubmit, loading, onView, onDel
                           </td>
                           <td style={{ textAlign: 'center' }}>
                             {bt.status === 'Completed' && (
-                              <button onClick={() => onView(bt.ticket_id)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#2563eb' }}>👁</button>
+                              <button onClick={() => onView(bt.ticket_id)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#4f46e5' }}>👁</button>
                             )}
                           </td>
                           <td style={{ textAlign: 'center' }}>
@@ -707,7 +707,7 @@ function StrategyBuilderTab({ state, backtests, onSubmit, loading, onView, onDel
                   </table>
                 </div>
                 <div style={{ fontSize: 13, color: '#666', marginTop: 8 }}>Showing 1 to {filtered.length} of {filtered.length} entries</div>
-                <div style={{ borderTop: '1px solid #dee2e6', paddingTop: 14, marginTop: 20, display: 'flex', gap: 12, alignItems: 'center' }}>
+                <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 14, marginTop: 20, display: 'flex', gap: 12, alignItems: 'center' }}>
                   <select className="form-control" style={{ width: 160 }}>
                     <option>Pending</option><option>Processing</option><option>Completed</option>
                   </select>
@@ -750,8 +750,8 @@ function PortfolioPerformancePage({ backtests }) {
     <div>
       <Breadcrumb items={['Dashboard', 'Portfolio Performance']} />
       <div style={{ padding: '20px 24px' }}>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4 }}>
-          <div style={{ display: 'flex', borderBottom: '1px solid #dee2e6' }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4 }}>
+          <div style={{ display: 'flex', borderBottom: '1px solid #e2e8f0' }}>
             {[['summary', 'Performance Summary'], ['regression', 'Regression Analysis'], ['sip', 'SIP Performance']].map(([id, lbl]) => (
               <button key={id} onClick={() => setActiveTab(id)} className={`perf-tab${activeTab === id ? ' perf-tab-active' : ''}`}>{lbl}</button>
             ))}
@@ -788,23 +788,23 @@ function PortfolioPerformancePage({ backtests }) {
 
             {result && activeTab === 'summary' && (
               <>
-                <div style={{ border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 20 }}>
-                  <div style={{ padding: '10px 16px', background: '#f8f9fa', fontWeight: 700, fontSize: 14, borderBottom: '1px solid #dee2e6' }}>CUMULATIVE PERFORMANCE — Growth of ₹1,000</div>
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden', marginBottom: 20 }}>
+                  <div style={{ padding: '10px 16px', background: '#f1f5f9', fontWeight: 700, fontSize: 14, borderBottom: '1px solid #e2e8f0' }}>CUMULATIVE PERFORMANCE — Growth of ₹1,000</div>
                   <div style={{ padding: 16 }}>
                     <ResponsiveContainer width="100%" height={300}>
                       <LineChart data={chartData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                         <YAxis tick={{ fontSize: 10 }} />
                         <Tooltip formatter={v => v?.toFixed(2)} />
                         <Legend />
                         <Line type="monotone" dataKey="Portfolio" stroke="#dc2626" strokeWidth={2} dot={false} />
-                        <Line type="monotone" dataKey="Benchmark" stroke="#2563eb" strokeWidth={1.5} dot={false} />
+                        <Line type="monotone" dataKey="Benchmark" stroke="#4f46e5" strokeWidth={1.5} dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
-                <div style={{ border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
                   <div className="section-hdr">CUMULATIVE SUMMARY ❓</div>
                   <table className="dt">
                     <thead><tr><th></th><th>Returns(CAGR)(%)</th><th>Excess Returns(%)</th><th>Annualized Volatility(%)</th><th>Excess Volatility(%)</th></tr></thead>
@@ -814,7 +814,7 @@ function PortfolioPerformancePage({ backtests }) {
                     </tbody>
                   </table>
                 </div>
-                <div style={{ border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
                   <div className="section-hdr">SHARPE RATIO | MAX DRAWDOWN | SORTINO</div>
                   <table className="dt">
                     <thead><tr><th></th><th>Annualized Sharpe Ratio</th><th>Max Drawdown(%)</th><th>Sortino Ratio</th></tr></thead>
@@ -824,7 +824,7 @@ function PortfolioPerformancePage({ backtests }) {
                     </tbody>
                   </table>
                 </div>
-                <div style={{ border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
                   <div className="section-hdr">RECENT PERFORMANCE</div>
                   <table className="dt">
                     <thead><tr><th></th><th>{result.config?.portfolio?.name}</th><th>Benchmark</th></tr></thead>
@@ -860,9 +860,9 @@ function PortfolioPerformancePage({ backtests }) {
               </>
             )}
             {result && activeTab === 'regression' && (
-              <div style={{ border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden' }}>
+              <div style={{ border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden' }}>
                 <div className="section-hdr">Regression Analysis Output</div>
-                <div style={{ padding: 20, fontFamily: 'monospace', fontSize: 13, background: '#f8f9fa' }}>
+                <div style={{ padding: 20, fontFamily: 'monospace', fontSize: 13, background: '#f1f5f9' }}>
                   <div>R-Squared: 0.9452</div>
                   <div>Beta (Benchmark): {((pm.cagr||1)/(bm.cagr||1)).toFixed(2)}</div>
                   <div>Alpha (Ann. %): {fmt((pm.cagr||0)-(bm.cagr||0))}%</div>
@@ -871,7 +871,7 @@ function PortfolioPerformancePage({ backtests }) {
               </div>
             )}
             {result && activeTab === 'sip' && (
-              <div style={{ border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden' }}>
+              <div style={{ border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden' }}>
                 <div className="section-hdr">SIP Performance Summary</div>
                 <div style={{ padding: '10px 16px', fontSize: 13, color: '#555' }}>Simulation: ₹10,000 monthly SIP during backtest timeline.</div>
                 <table className="dt">
@@ -896,8 +896,8 @@ function BacktestAssetAllocationPage({ backtests }) {
     <div>
       <Breadcrumb items={['Master Module', 'BackTest Asset Allocation']} />
       <div style={{ padding: '20px 24px' }}>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden' }}>
-          <div style={{ background: '#2563eb', color: '#fff', padding: '12px 18px', fontSize: 16, fontWeight: 700 }}>BackTest Asset Allocation</div>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden' }}>
+          <div style={{ background: '#4f46e5', color: '#fff', padding: '12px 18px', fontSize: 16, fontWeight: 700 }}>BackTest Asset Allocation</div>
           <div style={{ padding: 20 }}>
             <div className="form-row"><span className="form-label">Enter Portfolio Name <span style={{ color: 'red' }}>*</span></span><input className="form-control" style={{ width: 360 }} placeholder="Asset Allocation Portfolio Name" /></div>
             <div className="form-row">
@@ -927,8 +927,8 @@ function UploadFilePage() {
     <div>
       <Breadcrumb items={['Upload', 'Upload File']} />
       <div style={{ padding: '20px 24px' }}>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden' }}>
-          <div style={{ background: '#2563eb', color: '#fff', padding: '12px 18px', fontSize: 16, fontWeight: 700 }}>Upload File</div>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden' }}>
+          <div style={{ background: '#4f46e5', color: '#fff', padding: '12px 18px', fontSize: 16, fontWeight: 700 }}>Upload File</div>
           <div style={{ padding: 20 }}>
             <div className="form-row"><span className="form-label">Type <span style={{ color: 'red' }}>*</span></span><div style={{ display: 'flex', gap: 16 }}><label style={{ display: 'flex', gap: 6, fontSize: 13, alignItems: 'center' }}><input type="radio" name="ut" defaultChecked /> NAV ONLY</label><label style={{ display: 'flex', gap: 6, fontSize: 13, alignItems: 'center' }}><input type="radio" name="ut" /> PORTFOLIO + NAV</label></div></div>
             <div className="form-row"><span className="form-label">Portfolio Name <span style={{ color: 'red' }}>*</span></span><input className="form-control" style={{ width: 360 }} placeholder="Name of Uploaded Portfolio" /></div>
@@ -958,7 +958,7 @@ function ReportPortfolioDataPage({ backtests }) {
     <div>
       <Breadcrumb items={['Reports', "Portfolio's Data Report"]} />
       <div style={{ padding: '20px 24px' }}>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4 }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4 }}>
           <div style={{ padding: 20 }}>
             <div className="form-row"><span className="form-label">Portfolio<span style={{ color: 'red' }}>*</span>:</span><select className="form-control" style={{ width: 440 }} value={ticket} onChange={e => setTicket(e.target.value)}><option value="">Search Portfolio</option>{completed.map(b => <option key={b.ticket_id} value={b.ticket_id}>{b.name}</option>)}</select></div>
             <div className="form-row"><span className="form-label">Report Type<span style={{ color: 'red' }}>*</span>:</span><select className="form-control" style={{ width: 440 }} value={reportType} onChange={e => setReportType(e.target.value)}><option value="">Search Report</option><option value="NAV">NAV</option><option value="Portfolio">Portfolio Constituents</option><option value="Weights">Portfolio Weights</option><option value="Count">Constituents Count</option></select></div>
@@ -1007,7 +1007,7 @@ function ReportAttributionPage({ backtests }) {
     <div>
       <Breadcrumb items={['Reports', 'Attribution Report']} />
       <div style={{ padding: '20px 24px' }}>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4 }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4 }}>
           <div style={{ padding: 20 }}>
             <div className="form-row"><span className="form-label">Select Portfolio <span style={{ color: 'red' }}>*</span></span><select className="form-control" style={{ width: 440 }} value={ticket} onChange={e => setTicket(e.target.value)}><option value="">-- Select Completed Portfolio --</option>{completed.map(b => <option key={b.ticket_id} value={b.ticket_id}>{b.name} ({b.ticket_id})</option>)}</select></div>
             <div className="form-row">
@@ -1040,7 +1040,7 @@ function ReportAttributionPage({ backtests }) {
                           <td>{Math.floor(reb * 0.3)}</td>
                           <td>{fmt(s.composite_score * 12)}</td>
                           <td>{fmt(-(s.composite_score * 3))}</td>
-                          <td style={{ textAlign: 'center' }}><button style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: '#2563eb' }}>👁</button></td>
+                          <td style={{ textAlign: 'center' }}><button style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: '#4f46e5' }}>👁</button></td>
                         </tr>
                       ))}
                     </tbody>
@@ -1074,12 +1074,12 @@ function ReportScripMasterPage() {
     <div>
       <Breadcrumb items={['Reports', 'Scrip Master Report']} />
       <div style={{ padding: '20px 24px' }}>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4 }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4 }}>
           <div style={{ padding: 20 }}>
             <div className="form-row" style={{ alignItems: 'flex-start' }}>
               <span className="form-label" style={{ paddingTop: 8 }}>Scrip Name :</span>
               <div style={{ flex: 1, position: 'relative', maxWidth: 500 }}>
-                <div style={{ border: '1px solid #ced4da', borderRadius: 3, padding: '4px 8px', background: '#fff', display: 'flex', flexWrap: 'wrap', gap: 5, minHeight: 38, alignItems: 'center' }}>
+                <div style={{ border: '1px solid #cbd5e1', borderRadius: 3, padding: '4px 8px', background: '#fff', display: 'flex', flexWrap: 'wrap', gap: 5, minHeight: 38, alignItems: 'center' }}>
                   {tags.map(t => (
                     <span key={t} style={{ background: '#e2e8f0', borderRadius: 3, padding: '2px 8px', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
                       × {t} <button onClick={() => removeTag(t)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: '#555', lineHeight: 1 }}>✕</button>
@@ -1093,7 +1093,7 @@ function ReportScripMasterPage() {
                   <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, background: '#fff', border: '1px solid #ddd', borderRadius: 3, zIndex: 100, maxHeight: 200, overflowY: 'auto', boxShadow: '0 4px 8px rgba(0,0,0,0.1)' }}>
                     {suggestions.map(s => (
                       <div key={s.name} onClick={() => addTag(s.name)} style={{ padding: '8px 14px', cursor: 'pointer', fontSize: 13, borderBottom: '1px solid #f0f0f0' }}
-                        onMouseOver={e => e.currentTarget.style.background = '#eff6ff'} onMouseOut={e => e.currentTarget.style.background = '#fff'}>{s.name}</div>
+                        onMouseOver={e => e.currentTarget.style.background = '#eef2ff'} onMouseOut={e => e.currentTarget.style.background = '#fff'}>{s.name}</div>
                     ))}
                   </div>
                 )}
@@ -1145,23 +1145,23 @@ function ResultsDashboard({ result, onBack }) {
           );
         }}>🔗 Share</button>
         <AdSlot slot="results-top" style={{ margin: '8px 0' }} />
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
           <div className="section-hdr">CUMULATIVE PERFORMANCE — Growth of ₹1,000</div>
           <div style={{ padding: 16 }}>
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 10 }} />
                 <Tooltip formatter={v => v?.toFixed(2)} />
                 <Legend />
                 <Line type="monotone" dataKey="Portfolio" stroke="#dc2626" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="Benchmark" stroke="#2563eb" strokeWidth={1.5} dot={false} />
+                <Line type="monotone" dataKey="Benchmark" stroke="#4f46e5" strokeWidth={1.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
         </div>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 12 }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden', marginBottom: 12 }}>
           <div className="section-hdr">CUMULATIVE SUMMARY ❓</div>
           <table className="dt"><thead><tr><th></th><th>Returns(CAGR)(%)</th><th>Excess Returns(%)</th><th>Annualized Volatility(%)</th><th>Excess Volatility(%)</th></tr></thead>
             <tbody>
@@ -1170,7 +1170,7 @@ function ResultsDashboard({ result, onBack }) {
             </tbody>
           </table>
         </div>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 12 }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden', marginBottom: 12 }}>
           <div className="section-hdr">SHARPE RATIO | MAX DRAWDOWN | SORTINO</div>
           <table className="dt"><thead><tr><th></th><th>Annualized Sharpe Ratio</th><th>Max Drawdown(%)</th><th>Sortino Ratio</th></tr></thead>
             <tbody>
@@ -1179,7 +1179,7 @@ function ResultsDashboard({ result, onBack }) {
             </tbody>
           </table>
         </div>
-        <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 12 }}>
+        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden', marginBottom: 12 }}>
           <div className="section-hdr">RECENT PERFORMANCE</div>
           <table className="dt"><thead><tr><th></th><th>{result.config?.portfolio?.name}</th><th>Benchmark</th></tr></thead>
             <tbody>
@@ -1190,7 +1190,7 @@ function ResultsDashboard({ result, onBack }) {
           </table>
         </div>
         {result.rebalance_history?.length > 0 && (
-          <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden' }}>
+          <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 4, overflow: 'hidden' }}>
             <div className="section-hdr">LATEST REBALANCE — Portfolio Holdings</div>
             <div style={{ padding: 12 }}>
               <table className="dt">
@@ -1218,9 +1218,9 @@ function LandingPage({ onTry, onLogin, onPreset }) {
     { t: 'Value', d: 'Buy cheap. Earnings yield, book value yield, dividend yield, EV/EBITDA, and relative-valuation signals across a decade of data.' },
   ];
   return (
-    <div style={{ fontFamily: 'Segoe UI, sans-serif', color: '#1f2937', background: '#fff' }}>
-      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 32px', borderBottom: '1px solid #e5e7eb' }}>
-        <div style={{ fontSize: 20, fontWeight: 800, color: '#1e3a8a' }}>AlphaEngine</div>
+    <div style={{ fontFamily: 'Inter, system-ui, sans-serif', color: '#1f2937', background: '#fff' }}>
+      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 32px', borderBottom: '1px solid #e2e8f0' }}>
+        <div style={{ fontSize: 20, fontWeight: 800, color: '#3730a3' }}>AlphaEngine</div>
         <div style={{ display: 'flex', gap: 10 }}>
           <a href="https://github.com/psatam21/alphaengine" style={{ alignSelf: 'center', fontSize: 13, color: '#374151', textDecoration: 'none' }}>GitHub ★</a>
           <button className="btn-grey" onClick={onLogin}>Log in</button>
@@ -1228,14 +1228,14 @@ function LandingPage({ onTry, onLogin, onPreset }) {
         </div>
       </header>
 
-      <section style={{ textAlign: 'center', padding: '72px 24px 56px', background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)', color: '#fff' }}>
+      <section style={{ textAlign: 'center', padding: '72px 24px 56px', background: 'linear-gradient(135deg, #3730a3 0%, #6366f1 100%)', color: '#fff' }}>
         <h1 style={{ fontSize: 40, fontWeight: 800, maxWidth: 780, margin: '0 auto 16px' }}>Backtest factor investing strategies on Indian stocks — free</h1>
-        <p style={{ fontSize: 17, maxWidth: 640, margin: '0 auto 32px', color: '#dbeafe' }}>
+        <p style={{ fontSize: 17, maxWidth: 640, margin: '0 auto 32px', color: '#e0e7ff' }}>
           Momentum, low volatility, quality, and value strategies on 10+ years of NSE data.
           Open source, no signup needed. See the CAGR, Sharpe ratio, and drawdowns before you invest.
         </p>
         <button className="btn-green" style={{ fontSize: 16, padding: '12px 36px' }} onClick={onTry}>Run a backtest now →</button>
-        <div style={{ marginTop: 12, fontSize: 13, color: '#bfdbfe' }}>No account required · 5 free backtests a day</div>
+        <div style={{ marginTop: 12, fontSize: 13, color: '#c7d2fe' }}>No account required · 5 free backtests a day</div>
       </section>
 
       <section style={{ maxWidth: 1000, margin: '0 auto', padding: '56px 24px' }}>
@@ -1243,7 +1243,7 @@ function LandingPage({ onTry, onLogin, onPreset }) {
         <p style={{ textAlign: 'center', color: '#6b7280', marginBottom: 32 }}>One click loads the full configuration — then tweak anything.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
           {PRESETS.map(p => (
-            <button key={p.id} onClick={() => onPreset(p)} style={{ textAlign: 'left', background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: 8, padding: 20, cursor: 'pointer' }}>
+            <button key={p.id} onClick={() => onPreset(p)} style={{ textAlign: 'left', background: '#f9fafb', border: '1px solid #e2e8f0', borderRadius: 8, padding: 20, cursor: 'pointer' }}>
               <div style={{ fontSize: 26 }}>{p.emoji}</div>
               <div style={{ fontWeight: 700, margin: '8px 0 6px' }}>{p.name}</div>
               <div style={{ fontSize: 13, color: '#6b7280' }}>{p.blurb}</div>
@@ -1257,8 +1257,8 @@ function LandingPage({ onTry, onLogin, onPreset }) {
           <h2 style={{ fontSize: 26, fontWeight: 700, textAlign: 'center', marginBottom: 32 }}>What is factor investing?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
             {factors.map(f => (
-              <div key={f.t} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 20 }}>
-                <div style={{ fontWeight: 700, marginBottom: 8, color: '#1e3a8a' }}>{f.t}</div>
+              <div key={f.t} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 8, padding: 20 }}>
+                <div style={{ fontWeight: 700, marginBottom: 8, color: '#3730a3' }}>{f.t}</div>
                 <div style={{ fontSize: 13.5, color: '#4b5563', lineHeight: 1.6 }}>{f.d}</div>
               </div>
             ))}
@@ -1275,9 +1275,9 @@ function LandingPage({ onTry, onLogin, onPreset }) {
 
       <AdSlot slot="landing-bottom" style={{ maxWidth: 728, margin: '0 auto' }} />
 
-      <footer style={{ borderTop: '1px solid #e5e7eb', padding: '20px 24px', textAlign: 'center', fontSize: 12.5, color: '#6b7280' }}>
+      <footer style={{ borderTop: '1px solid #e2e8f0', padding: '20px 24px', textAlign: 'center', fontSize: 12.5, color: '#6b7280' }}>
         <div>AlphaEngine is an open-source research tool. Backtests are hypothetical and not investment advice.</div>
-        <div style={{ marginTop: 6 }}><a href="https://github.com/psatam21/alphaengine" style={{ color: '#2563eb' }}>Source code on GitHub</a> · MIT License · © 2026</div>
+        <div style={{ marginTop: 6 }}><a href="https://github.com/psatam21/alphaengine" style={{ color: '#4f46e5' }}>Source code on GitHub</a> · MIT License · © 2026</div>
       </footer>
     </div>
   );
@@ -1413,7 +1413,7 @@ export default function App() {
         <style>{GLOBAL_CSS}</style>
         <LandingPage onTry={() => setMode('app')} onLogin={() => setMode('login')} onPreset={applyPreset} />
         {toast && (
-          <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999, background: toast.type === 'success' ? '#28a745' : toast.type === 'error' ? '#dc2626' : '#2563eb', color: '#fff', borderRadius: 4, padding: '12px 20px', fontSize: 14, fontWeight: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>{toast.msg}</div>
+          <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999, background: toast.type === 'success' ? '#0d9488' : toast.type === 'error' ? '#dc2626' : '#4f46e5', color: '#fff', borderRadius: 4, padding: '12px 20px', fontSize: 14, fontWeight: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>{toast.msg}</div>
         )}
       </div>
     );
@@ -1421,28 +1421,28 @@ export default function App() {
 
   if (mode === 'login') {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)', fontFamily: 'Segoe UI, sans-serif' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'linear-gradient(135deg, #3730a3 0%, #6366f1 100%)', fontFamily: 'Inter, system-ui, sans-serif' }}>
         <div style={{ background: '#fff', padding: 40, borderRadius: 8, boxShadow: '0 10px 25px rgba(0,0,0,0.15)', width: '100%', maxWidth: 400 }}>
-          <h2 style={{ textAlign: 'center', marginBottom: 6, color: '#1e3a8a', fontWeight: 800 }}>AlphaEngine</h2>
+          <h2 style={{ textAlign: 'center', marginBottom: 6, color: '#3730a3', fontWeight: 800 }}>AlphaEngine</h2>
           <p style={{ textAlign: 'center', fontSize: 13, color: '#666', marginBottom: 28 }}>BetaAnalytics Platform Login</p>
           {authError && <div style={{ background: '#f8d7da', color: '#721c24', padding: '10px 14px', borderRadius: 4, fontSize: 13, marginBottom: 18, border: '1px solid #f5c6cb' }}>{authError}</div>}
           <form onSubmit={handleLogin}>
             <div style={{ marginBottom: 18 }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#333', marginBottom: 6 }}>Username</label>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#1e293b', marginBottom: 6 }}>Username</label>
               <input className="form-control" style={{ width: '100%', padding: '8px 12px' }} placeholder="Enter username" value={username} onChange={e => setUsername(e.target.value)} required />
             </div>
             <div style={{ marginBottom: 24 }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#333', marginBottom: 6 }}>Password</label>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#1e293b', marginBottom: 6 }}>Password</label>
               <input type="password" className="form-control" style={{ width: '100%', padding: '8px 12px' }} placeholder="Enter password" value={password} onChange={e => setPassword(e.target.value)} required />
             </div>
             <button type="submit" className="btn-green" style={{ width: '100%', padding: '10px', fontSize: 14 }}>Log In</button>
           </form>
           <div style={{ textAlign: 'center', marginTop: 16, fontSize: 13 }}>
-            <a href="#" onClick={e => { e.preventDefault(); setMode('app'); }} style={{ color: '#2563eb' }}>Continue as guest →</a>
+            <a href="#" onClick={e => { e.preventDefault(); setMode('app'); }} style={{ color: '#4f46e5' }}>Continue as guest →</a>
           </div>
         </div>
         {toast && (
-          <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999, background: toast.type === 'success' ? '#28a745' : toast.type === 'error' ? '#dc2626' : '#2563eb', color: '#fff', borderRadius: 4, padding: '12px 20px', fontSize: 14, fontWeight: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>{toast.msg}</div>
+          <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999, background: toast.type === 'success' ? '#0d9488' : toast.type === 'error' ? '#dc2626' : '#4f46e5', color: '#fff', borderRadius: 4, padding: '12px 20px', fontSize: 14, fontWeight: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>{toast.msg}</div>
         )}
       </div>
     );
@@ -1485,7 +1485,7 @@ export default function App() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f0f2f5' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc' }}>
       <style>{GLOBAL_CSS}</style>
       <MainNavBar onNavigate={view => { setViewResult(null); setCurrentView(view); }} onLogout={handleLogout} isGuest={!token} />
       {viewResult ? <ResultsDashboard result={viewResult} onBack={() => setViewResult(null)} /> : (
@@ -1500,13 +1500,13 @@ export default function App() {
           {currentView === 'report_scripmaster' && <ReportScripMasterPage />}
         </>
       )}
-      <footer style={{ borderTop: '1px solid #dee2e6', padding: '14px 24px', textAlign: 'center', fontSize: 12, color: '#666', marginTop: 40, background: '#fff' }}>
+      <footer style={{ borderTop: '1px solid #e2e8f0', padding: '14px 24px', textAlign: 'center', fontSize: 12, color: '#666', marginTop: 40, background: '#fff' }}>
         <div><strong>Disclaimer:</strong> AlphaEngine is an open-source research and educational tool. Backtest results are hypothetical, do not account for all costs, and are not investment advice or recommendations.</div>
-        <div style={{ marginTop: 4 }}><a href="https://github.com/psatam21/alphaengine" style={{ color: '#2563eb' }}>Open source on GitHub (MIT License)</a></div>
+        <div style={{ marginTop: 4 }}><a href="https://github.com/psatam21/alphaengine" style={{ color: '#4f46e5' }}>Open source on GitHub (MIT License)</a></div>
         <div style={{ marginTop: 4 }}>© 2026 AlphaEngine · Built for the Indian equity markets</div>
       </footer>
       {toast && (
-        <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999, background: toast.type === 'success' ? '#28a745' : toast.type === 'error' ? '#dc2626' : '#2563eb', color: '#fff', borderRadius: 4, padding: '12px 20px', fontSize: 14, fontWeight: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>{toast.msg}</div>
+        <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999, background: toast.type === 'success' ? '#0d9488' : toast.type === 'error' ? '#dc2626' : '#4f46e5', color: '#fff', borderRadius: 4, padding: '12px 20px', fontSize: 14, fontWeight: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>{toast.msg}</div>
       )}
     </div>
   );
