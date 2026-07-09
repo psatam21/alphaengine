@@ -13,7 +13,7 @@ from pathlib import Path
 from datetime import datetime
 import os
 import jwt
-from fastapi import FastAPI, HTTPException, BackgroundTasks, Depends
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Depends, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Dict, Any
@@ -30,6 +30,7 @@ ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
 
 security = HTTPBearer()
+security_optional = HTTPBearer(auto_error=False)
 
 def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
     token = credentials.credentials
@@ -38,6 +39,34 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(securit
         return payload.get("sub")
     except jwt.PyJWTError:
         raise HTTPException(status_code=401, detail="Invalid or expired authentication token")
+
+
+def get_optional_user(credentials: HTTPAuthorizationCredentials = Depends(security_optional)):
+    """Return the logged-in username, or None for anonymous (guest) requests."""
+    if credentials is None:
+        return None
+    try:
+        payload = jwt.decode(credentials.credentials, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+        return payload.get("sub")
+    except jwt.PyJWTError:
+        raise HTTPException(status_code=401, detail="Invalid or expired authentication token")
+
+
+# Guest rate limiting — ponytail: in-memory per-IP counter, resets on restart;
+# move to the DB if the server ever runs multiple workers.
+GUEST_DAILY_LIMIT = int(os.environ.get("GUEST_DAILY_LIMIT", "5"))
+GUEST_RUNS: Dict[str, List[str]] = {}
+
+def check_guest_limit(request: Request):
+    ip = request.client.host if request.client else "unknown"
+    today = datetime.utcnow().date().isoformat()
+    runs = [d for d in GUEST_RUNS.get(ip, []) if d == today]
+    if len(runs) >= GUEST_DAILY_LIMIT:
+        raise HTTPException(
+            status_code=429,
+            detail=f"Guest limit of {GUEST_DAILY_LIMIT} backtests/day reached. Log in for unlimited runs.",
+        )
+    GUEST_RUNS[ip] = runs + [today]
 
 app = FastAPI(title="AlphaEngine BetaAnalytics API", version="1.0.0")
 
@@ -194,8 +223,10 @@ def backtest_data_audit():
 
 
 @app.post("/api/backtest", response_model=BacktestSummary)
-def submit_backtest(request: BacktestRequest, background_tasks: BackgroundTasks, user: str = Depends(get_current_user)):
-    """Submit a backtest configuration to run in the background."""
+def submit_backtest(request: BacktestRequest, background_tasks: BackgroundTasks, http_request: Request, user: str = Depends(get_optional_user)):
+    """Submit a backtest. Guests are rate-limited; logged-in users are not."""
+    if user is None:
+        check_guest_limit(http_request)
     ticket_id = f"T{uuid.uuid4().hex[:6].upper()}"
 
     result = BacktestResult(
@@ -239,8 +270,8 @@ def submit_backtest(request: BacktestRequest, background_tasks: BackgroundTasks,
 
 
 @app.get("/api/backtests", response_model=List[BacktestSummary])
-def list_backtests(user: str = Depends(get_current_user)):
-    """List all submitted backtests and their statuses."""
+def list_backtests():
+    """List all submitted backtests and their statuses (public — results are shareable)."""
     summaries = []
     for ticket_id, result in BACKTEST_QUEUE.items():
         cagr = result.portfolio_metrics.cagr if result.portfolio_metrics else None
@@ -271,8 +302,8 @@ def list_backtests(user: str = Depends(get_current_user)):
 
 
 @app.get("/api/backtest/{ticket_id}", response_model=BacktestResult)
-def get_backtest_result(ticket_id: str, user: str = Depends(get_current_user)):
-    """Retrieve detailed results for a specific backtest ticket."""
+def get_backtest_result(ticket_id: str):
+    """Retrieve detailed results for a backtest ticket (public — powers share links)."""
     if ticket_id not in BACKTEST_QUEUE:
         raise HTTPException(status_code=404, detail="Backtest ticket not found")
     return BACKTEST_QUEUE[ticket_id]

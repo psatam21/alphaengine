@@ -226,6 +226,53 @@ const WEIGHTING_OPTIONS = [
   { value: 'INVERSE_MARKET_CAP_X_FACTOR', label: 'Inverse Market Cap * Factor' },
 ];
 
+// ─── PRESET STRATEGIES ─────────────────────────────────────────────────────────
+const PRESETS = [
+  {
+    id: 'classic-momentum', name: 'Classic Momentum', emoji: '🚀',
+    blurb: 'Ride winners: 12-month price momentum with a 1-month lag, top 30 NSE 500 stocks.',
+    apply: { momWeight: '100', lvWeight: '0', qWeight: '0', vWeight: '0',
+      momParams: [{ parameter_name: '12_MONTHS_1_MONTH_LAG', weight: '100' }] },
+  },
+  {
+    id: 'low-vol-defensive', name: 'Low Vol Defensive', emoji: '🛡️',
+    blurb: 'Sleep-at-night portfolio: lowest 12-month volatility stocks, quarterly rebalance.',
+    apply: { momWeight: '0', lvWeight: '100', qWeight: '0', vWeight: '0',
+      lvParams: [{ parameter_name: '12_MONTH_STANDARD_DEVIATION_DAILY', weight: '100' }] },
+  },
+  {
+    id: 'quality-value', name: 'Quality at Reasonable Price', emoji: '💎',
+    blurb: 'Profitable companies at fair prices: 50% ROE/ROCE quality + 50% earnings-yield value.',
+    apply: { momWeight: '0', lvWeight: '0', qWeight: '50', vWeight: '50',
+      qParams: [{ parameter_name: 'ROE', weight: '50' }, { parameter_name: 'ROCE', weight: '50' }],
+      vParams: [{ parameter_name: 'EARNINGS_YIELD', weight: '100' }] },
+  },
+  {
+    id: 'multi-factor', name: 'Multi-Factor Balanced', emoji: '⚖️',
+    blurb: 'All four factors combined: 30% momentum, 20% low-vol, 30% quality, 20% value.',
+    apply: { momWeight: '30', lvWeight: '20', qWeight: '30', vWeight: '20',
+      momParams: [{ parameter_name: '12_MONTHS_1_MONTH_LAG', weight: '100' }],
+      lvParams: [{ parameter_name: '12_MONTH_STANDARD_DEVIATION_DAILY', weight: '100' }],
+      qParams: [{ parameter_name: 'ROE', weight: '100' }],
+      vParams: [{ parameter_name: 'EARNINGS_YIELD', weight: '100' }] },
+  },
+];
+
+// ─── Ad slot (inactive until an AdSense publisher ID is configured) ───────────
+const ADSENSE_CLIENT = import.meta.env.VITE_ADSENSE_CLIENT || '';
+function AdSlot({ slot, style }) {
+  useEffect(() => {
+    if (ADSENSE_CLIENT && window.adsbygoogle) {
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { }
+    }
+  }, []);
+  if (!ADSENSE_CLIENT) return null;
+  return (
+    <ins className="adsbygoogle" style={{ display: 'block', ...style }}
+      data-ad-client={ADSENSE_CLIENT} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" />
+  );
+}
+
 const SCRIP_MASTER_DATA = [
   { name: '3M INDIA LTD.', isin: 'INE470A01017', bse: '523395', nse: '3MINDIA' },
   { name: 'A B B INDIA LTD.', isin: 'INE117A01022', bse: '500002', nse: 'ABB' },
@@ -322,7 +369,7 @@ function Breadcrumb({ items }) {
 }
 
 // ─── MainNavBar ───────────────────────────────────────────────────────────────
-function MainNavBar({ onNavigate, onLogout }) {
+function MainNavBar({ onNavigate, onLogout, isGuest }) {
   const [openDD, setOpenDD] = useState(null);
   const nav = (view) => { onNavigate(view); setOpenDD(null); };
 
@@ -350,8 +397,8 @@ function MainNavBar({ onNavigate, onLogout }) {
         </div>
       ))}
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, paddingRight: 18 }}>
-        <span style={{ fontSize: 13, color: '#bfdbfe' }}>Welcome ▾</span>
-        <button onClick={onLogout} className="tb-btn" style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', border: '1px solid rgba(255,255,255,0.25)', padding: '3px 9px', borderRadius: 3, cursor: 'pointer', fontSize: 12 }}>Logout</button>
+        <span style={{ fontSize: 13, color: '#bfdbfe' }}>{isGuest ? 'Guest mode' : 'Welcome'} ▾</span>
+        <button onClick={onLogout} className="tb-btn" style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', border: '1px solid rgba(255,255,255,0.25)', padding: '3px 9px', borderRadius: 3, cursor: 'pointer', fontSize: 12 }}>{isGuest ? 'Log in' : 'Logout'}</button>
       </div>
       {openDD && <div onClick={() => setOpenDD(null)} style={{ position: 'fixed', inset: 0, zIndex: 299 }} />}
     </nav>
@@ -1089,6 +1136,14 @@ function ResultsDashboard({ result, onBack }) {
       <Breadcrumb items={['Master Module', 'BackTest Portfolio', result.config?.portfolio?.name || 'Results']} />
       <div style={{ padding: '20px 24px' }}>
         <button className="btn-grey" onClick={onBack} style={{ marginBottom: 16 }}>← Back to Portfolio List</button>
+        <button className="btn-blue" style={{ marginBottom: 16, marginLeft: 8 }} onClick={() => {
+          const url = `${window.location.origin}/?b=${result.ticket_id}`;
+          navigator.clipboard?.writeText(url).then(
+            () => alert('Share link copied:\n' + url),
+            () => prompt('Copy this share link:', url)
+          );
+        }}>🔗 Share</button>
+        <AdSlot slot="results-top" style={{ margin: '8px 0' }} />
         <div style={{ background: '#fff', border: '1px solid #dee2e6', borderRadius: 4, overflow: 'hidden', marginBottom: 16 }}>
           <div className="section-hdr">CUMULATIVE PERFORMANCE — Growth of ₹1,000</div>
           <div style={{ padding: 16 }}>
@@ -1153,6 +1208,80 @@ function ResultsDashboard({ result, onBack }) {
   );
 }
 
+// ─── LandingPage ──────────────────────────────────────────────────────────────
+function LandingPage({ onTry, onLogin, onPreset }) {
+  const factors = [
+    { t: 'Momentum', d: 'Stocks in an uptrend tend to keep rising. Backtest 3/6/9/12-month return signals, with or without a 1-month lag, on Indian equities.' },
+    { t: 'Low Volatility', d: 'Calmer stocks have historically delivered better risk-adjusted returns. Test standard deviation, beta, and semi-deviation screens.' },
+    { t: 'Quality', d: 'Profitable, well-run companies compound. Rank NSE stocks by ROE, ROCE, ROIC, interest coverage, and 20+ other quality metrics.' },
+    { t: 'Value', d: 'Buy cheap. Earnings yield, book value yield, dividend yield, EV/EBITDA, and relative-valuation signals across a decade of data.' },
+  ];
+  return (
+    <div style={{ fontFamily: 'Segoe UI, sans-serif', color: '#1f2937', background: '#fff' }}>
+      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 32px', borderBottom: '1px solid #e5e7eb' }}>
+        <div style={{ fontSize: 20, fontWeight: 800, color: '#1e3a8a' }}>AlphaEngine</div>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <a href="https://github.com/psatam21/alphaengine" style={{ alignSelf: 'center', fontSize: 13, color: '#374151', textDecoration: 'none' }}>GitHub ★</a>
+          <button className="btn-grey" onClick={onLogin}>Log in</button>
+          <button className="btn-green" onClick={onTry}>Try it free</button>
+        </div>
+      </header>
+
+      <section style={{ textAlign: 'center', padding: '72px 24px 56px', background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)', color: '#fff' }}>
+        <h1 style={{ fontSize: 40, fontWeight: 800, maxWidth: 780, margin: '0 auto 16px' }}>Backtest factor investing strategies on Indian stocks — free</h1>
+        <p style={{ fontSize: 17, maxWidth: 640, margin: '0 auto 32px', color: '#dbeafe' }}>
+          Momentum, low volatility, quality, and value strategies on 10+ years of NSE data.
+          Open source, no signup needed. See the CAGR, Sharpe ratio, and drawdowns before you invest.
+        </p>
+        <button className="btn-green" style={{ fontSize: 16, padding: '12px 36px' }} onClick={onTry}>Run a backtest now →</button>
+        <div style={{ marginTop: 12, fontSize: 13, color: '#bfdbfe' }}>No account required · 5 free backtests a day</div>
+      </section>
+
+      <section style={{ maxWidth: 1000, margin: '0 auto', padding: '56px 24px' }}>
+        <h2 style={{ fontSize: 26, fontWeight: 700, textAlign: 'center', marginBottom: 8 }}>Start from a proven strategy template</h2>
+        <p style={{ textAlign: 'center', color: '#6b7280', marginBottom: 32 }}>One click loads the full configuration — then tweak anything.</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+          {PRESETS.map(p => (
+            <button key={p.id} onClick={() => onPreset(p)} style={{ textAlign: 'left', background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: 8, padding: 20, cursor: 'pointer' }}>
+              <div style={{ fontSize: 26 }}>{p.emoji}</div>
+              <div style={{ fontWeight: 700, margin: '8px 0 6px' }}>{p.name}</div>
+              <div style={{ fontSize: 13, color: '#6b7280' }}>{p.blurb}</div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ background: '#f9fafb', padding: '56px 24px' }}>
+        <div style={{ maxWidth: 1000, margin: '0 auto' }}>
+          <h2 style={{ fontSize: 26, fontWeight: 700, textAlign: 'center', marginBottom: 32 }}>What is factor investing?</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+            {factors.map(f => (
+              <div key={f.t} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 20 }}>
+                <div style={{ fontWeight: 700, marginBottom: 8, color: '#1e3a8a' }}>{f.t}</div>
+                <div style={{ fontSize: 13.5, color: '#4b5563', lineHeight: 1.6 }}>{f.d}</div>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: 14, color: '#6b7280', maxWidth: 760, margin: '32px auto 0', textAlign: 'center', lineHeight: 1.7 }}>
+            Factor investing selects stocks by measurable characteristics that academic research
+            (Fama-French, Carhart) links to long-run returns. It powers smart-beta index funds worldwide.
+            AlphaEngine lets you test these ideas on Indian market history — combine factors with custom weights,
+            choose from six portfolio weighting methods, filter by index universe or market cap, and inspect
+            equity curves, calendar-year returns, and drawdowns.
+          </p>
+        </div>
+      </section>
+
+      <AdSlot slot="landing-bottom" style={{ maxWidth: 728, margin: '0 auto' }} />
+
+      <footer style={{ borderTop: '1px solid #e5e7eb', padding: '20px 24px', textAlign: 'center', fontSize: 12.5, color: '#6b7280' }}>
+        <div>AlphaEngine is an open-source research tool. Backtests are hypothetical and not investment advice.</div>
+        <div style={{ marginTop: 6 }}><a href="https://github.com/psatam21/alphaengine" style={{ color: '#2563eb' }}>Source code on GitHub</a> · MIT License · © 2026</div>
+      </footer>
+    </div>
+  );
+}
+
 // ─── MAIN APP ─────────────────────────────────────────────────────────────────
 export default function App() {
   const [currentView, setCurrentView] = useState('home');
@@ -1205,6 +1334,33 @@ export default function App() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
+  // 'landing' | 'login' | 'app' — guests can enter 'app' without a token
+  const [mode, setMode] = useState(localStorage.getItem('alpha_token') ? 'app' : 'landing');
+
+  // Shared backtest permalink: /?b=TICKET loads that result directly
+  useEffect(() => {
+    const shared = new URLSearchParams(window.location.search).get('b');
+    if (shared) {
+      axios.get(`${API}/backtest/${shared}`)
+        .then(r => { setViewResult(r.data); setMode('app'); })
+        .catch(() => showToast('Shared backtest not found', 'error'));
+    }
+  }, []);
+
+  const applyPreset = (preset) => {
+    const a = preset.apply;
+    const withIds = ps => ps.map(p => ({ ...newParam(), ...p }));
+    setMomWeight(a.momWeight); setLvWeight(a.lvWeight); setQWeight(a.qWeight); setVWeight(a.vWeight);
+    setMomEnabled(Number(a.momWeight) > 0); setLvEnabled(Number(a.lvWeight) > 0);
+    setQEnabled(Number(a.qWeight) > 0); setVEnabled(Number(a.vWeight) > 0);
+    if (a.momParams) setMomParams(withIds(a.momParams));
+    if (a.lvParams) setLvParams(withIds(a.lvParams));
+    if (a.qParams) setQParams(withIds(a.qParams));
+    if (a.vParams) setVParams(withIds(a.vParams));
+    setPortfolioName(preset.name);
+    setMode('app'); setCurrentView('strategybuilder');
+    showToast(`Loaded preset: ${preset.name}`, 'success');
+  };
 
   // Configure Axios Authorization Header
   useEffect(() => {
@@ -1238,6 +1394,7 @@ export default function App() {
     try {
       const res = await axios.post(`${API}/auth/login`, { username, password });
       setToken(res.data.token);
+      setMode('app');
       showToast('Logged in successfully', 'success');
     } catch (err) {
       setAuthError(err.response?.data?.detail || 'Login failed. Please check credentials.');
@@ -1245,12 +1402,23 @@ export default function App() {
   };
 
   const handleLogout = () => {
-    setToken('');
-    showToast('Logged out', 'info');
+    if (token) { setToken(''); showToast('Logged out', 'info'); setMode('landing'); }
+    else setMode('login');
   };
 
-  // Render Login Form if token is not set
-  if (!token) {
+  if (mode === 'landing') {
+    return (
+      <div>
+        <style>{GLOBAL_CSS}</style>
+        <LandingPage onTry={() => setMode('app')} onLogin={() => setMode('login')} onPreset={applyPreset} />
+        {toast && (
+          <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999, background: toast.type === 'success' ? '#28a745' : toast.type === 'error' ? '#dc2626' : '#2563eb', color: '#fff', borderRadius: 4, padding: '12px 20px', fontSize: 14, fontWeight: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>{toast.msg}</div>
+        )}
+      </div>
+    );
+  }
+
+  if (mode === 'login') {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)', fontFamily: 'Segoe UI, sans-serif' }}>
         <div style={{ background: '#fff', padding: 40, borderRadius: 8, boxShadow: '0 10px 25px rgba(0,0,0,0.15)', width: '100%', maxWidth: 400 }}>
@@ -1268,6 +1436,9 @@ export default function App() {
             </div>
             <button type="submit" className="btn-green" style={{ width: '100%', padding: '10px', fontSize: 14 }}>Log In</button>
           </form>
+          <div style={{ textAlign: 'center', marginTop: 16, fontSize: 13 }}>
+            <a href="#" onClick={e => { e.preventDefault(); setMode('app'); }} style={{ color: '#2563eb' }}>Continue as guest →</a>
+          </div>
         </div>
         {toast && (
           <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999, background: toast.type === 'success' ? '#28a745' : toast.type === 'error' ? '#dc2626' : '#2563eb', color: '#fff', borderRadius: 4, padding: '12px 20px', fontSize: 14, fontWeight: 600, boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>{toast.msg}</div>
@@ -1315,7 +1486,7 @@ export default function App() {
   return (
     <div style={{ minHeight: '100vh', background: '#f0f2f5' }}>
       <style>{GLOBAL_CSS}</style>
-      <MainNavBar onNavigate={view => { setViewResult(null); setCurrentView(view); }} onLogout={handleLogout} />
+      <MainNavBar onNavigate={view => { setViewResult(null); setCurrentView(view); }} onLogout={handleLogout} isGuest={!token} />
       {viewResult ? <ResultsDashboard result={viewResult} onBack={() => setViewResult(null)} /> : (
         <>
           {currentView === 'home' && <HomePage backtests={backtests} />}
