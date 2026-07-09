@@ -208,6 +208,14 @@ def _momentum_value(hist, months, lag_months=0, scaled=False):
     return pd.Series(values).replace([np.inf, -np.inf], np.nan).dropna()
 
 
+def _high_52w_proximity(hist):
+    """Current price / trailing 52-week high. Near 1.0 = at its high (George & Hwang 2004)."""
+    tail = hist.tail(252)
+    if tail.empty:
+        return pd.Series(dtype=float)
+    return (tail.iloc[-1] / tail.max()).replace([np.inf, -np.inf], np.nan).dropna()
+
+
 def _low_vol_value(prices_full, bench, rebal_day, formula):
     hist = prices_full.loc[:rebal_day]
     if hist.empty:
@@ -324,10 +332,13 @@ def _score_factor(factor_key, factor_config, rebal_day, data, active_symbols):
             raise ValueError(f"{spec['label']} is {spec['unsupported_reason']}")
 
         if factor_key == "momentum":
-            parts = spec["formula"].split("_")
-            months = int(parts[1].replace("m", ""))
-            lag = 1 if "lag1" in spec["formula"] else 0
-            raw = _momentum_value(data["prices_full"].loc[:rebal_day], months, lag, spec["formula"].startswith("scaled"))
+            if spec["formula"] == "high_52w_proximity":
+                raw = _high_52w_proximity(data["prices_full"].loc[:rebal_day])
+            else:
+                parts = spec["formula"].split("_")
+                months = int(parts[1].replace("m", ""))
+                lag = 1 if "lag1" in spec["formula"] else 0
+                raw = _momentum_value(data["prices_full"].loc[:rebal_day], months, lag, spec["formula"].startswith("scaled"))
         elif factor_key == "low_volatility":
             raw = _low_vol_value(data["prices_full"], data["bench"], rebal_day, spec["formula"])
         elif factor_key == "quality":

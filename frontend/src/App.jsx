@@ -28,6 +28,7 @@ const MOMENTUM_PARAMS = [
   { value: '6_MONTH_SCALED_1_MONTH_LAG', label: '6M Scaled (1M Lag)' },
   { value: '9_MONTH_SCALED_1_MONTH_LAG', label: '9M Scaled (1M Lag)' },
   { value: '12_MONTH_SCALED_1_MONTH_LAG', label: '12M Scaled (1M Lag)' },
+  { value: '52_WEEK_HIGH_PROXIMITY', label: '52-Week High Proximity' },
 ];
 
 const LOWVOL_PARAMS = [

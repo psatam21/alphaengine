@@ -82,6 +82,7 @@ FACTOR_PARAMETERS = {
         _param("momentum", "6_MONTH_SCALED_1_MONTH_LAG", "6M Scaled (1M Lag)", "scaled_momentum_6m_lag1"),
         _param("momentum", "9_MONTH_SCALED_1_MONTH_LAG", "9M Scaled (1M Lag)", "scaled_momentum_9m_lag1"),
         _param("momentum", "12_MONTH_SCALED_1_MONTH_LAG", "12M Scaled (1M Lag)", "scaled_momentum_12m_lag1"),
+        _param("momentum", "52_WEEK_HIGH_PROXIMITY", "52-Week High Proximity", "high_52w_proximity"),
     ],
     "low_volatility": [
         _param("low_volatility", "6_MONTH_STANDARD_DEVIATION_DAILY", "6M Std Dev (Daily)", "std_6m_daily", False),
