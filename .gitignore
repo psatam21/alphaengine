@@ -42,3 +42,7 @@ backend/backtest_quality_momentum_alpha.py
 .DS_Store
 Thumbs.db
 docs/LAUNCH.md
+
+# Local Backtesting workspace
+local_backtesting/
+
